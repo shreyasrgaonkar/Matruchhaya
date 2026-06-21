@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help — Matruchhaya Home Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Matruchhaya Logo" class="logo">
+        <span class="brand-block">
+          <span class="brand-en">Matruchhaya</span>
+          <span class="brand-mr">मातृछाया होम प्रोडक्ट्स</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="cat.html">Sweets</a>
+        <a href="vision.html">Vision</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html" class="active">Help</a>
+        <a href="signin.html" class="btn btn-primary nav-cta">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">मदत हवी?</span>
+        <h1>Ask Your Doubt</h1>
+        <p class="lede" style="margin-inline:auto;">Type your question below. You'll receive a Help ID and we'll get back to you with an answer as soon as possible.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="field">
+          <label for="helpQuestion">Your question</label>
+          <textarea id="helpQuestion" placeholder="Enter your question here..." rows="5"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="generateHelpId()">Submit</button>
+        <div id="result" class="help-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-en">Matruchhaya Home Products</span>
+        <span class="brand-mr">स्वाद आपुलकीचा</span>
+        <p>Homemade Konkan sweets, prepared fresh in small batches and delivered with care.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="cat.html">Our Sweets</a>
+        <a href="vision.html">Our Vision</a>
+        <a href="help.html">Help</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="tel:9967393857">9967393857</a>
+        <a href="signin.html">Log in / Sign up</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Matruchhaya Home Products. All rights reserved.</div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    function generateHelpId() {
+      const question = document.getElementById("helpQuestion").value.trim();
+      const result = document.getElementById("result");
+      if (question === "") {
+        result.style.color = "#5E1B2B";
+        result.innerText = "Please enter a question.";
+        return;
+      }
+
+      const randomId = "HLP" + Math.floor(100000 + Math.random() * 900000);
+      result.style.color = "#3F5C46";
+      result.innerHTML = `Your Help ID: <span style="color:#B8893A;">${randomId}</span>`;
+    }
+  </script>
+
+</body>
+</html>

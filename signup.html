@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matruchhaya Home Products — Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .error-msg { color: #5E1B2B; font-size: .88rem; font-weight: 600; margin-bottom: 10px; min-height: 1.2em; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="logo.jpg" alt="Matruchhaya Logo" class="logo-img">
+      <span class="brand-en">Matruchhaya Home Products</span>
+      <span class="brand-mr">मातृछाया होम प्रोडक्ट्स</span>
+    </div>
+
+    <h1>Create Account</h1>
+    <p class="tagline">नवी Customer ID घ्या आणि घरगुती पदार्थांची गोड सुरुवात करा.</p>
+
+    <div id="errMsg" class="error-msg"></div>
+
+    <form id="signupForm">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="Your name" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="city">City / Town</label>
+        <input type="text" id="city" placeholder="e.g. Mumbai, Sindhudurg…" />
+      </div>
+      <div class="field">
+        <label for="password">Create password</label>
+        <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Sign up</button>
+    </form>
+
+    <div class="footer-text">
+      <p>Already have an account? <a href="signin.html">Log in</a></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name            = document.getElementById("name").value.trim();
+      const email           = document.getElementById("email").value.trim();
+      const city            = document.getElementById("city").value.trim();
+      const password        = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+      const errMsg          = document.getElementById("errMsg");
+      const btn             = document.getElementById("signupBtn");
+
+      errMsg.textContent = "";
+
+      if (!name || !email || !city || !password || !confirmPassword) {
+        errMsg.textContent = "Please fill out all fields.";
+        return;
+      }
+      if (password !== confirmPassword) {
+        errMsg.textContent = "❌ Passwords do not match.";
+        return;
+      }
+      if (password.length < 6) {
+        errMsg.textContent = "❌ Password must be at least 6 characters.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Creating account…';
+
+      try {
+        const result = await apiSignup({ name, email, city, password });
+        if (result.success) {
+          saveSession(result.user);
+          alert("Welcome, " + result.user.name + "!\nYour Customer ID: " + result.user.userId);
+          window.location.href = "index.html";
+        } else {
+          errMsg.textContent = "❌ " + result.message;
+        }
+      } catch (err) {
+        errMsg.textContent = "❌ Could not connect. Check your internet and try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign up";
+      }
+    });
+  </script>
+</body>
+</html>

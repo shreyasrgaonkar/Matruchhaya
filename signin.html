@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matruchhaya Home Products — Log In</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .error-msg { color: #5E1B2B; font-size: .88rem; font-weight: 600; margin-bottom: 10px; min-height: 1.2em; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="logo.jpg" alt="Matruchhaya Logo" class="logo-img">
+      <span class="brand-en">Matruchhaya Home Products</span>
+      <span class="brand-mr">मातृछाया होम प्रोडक्ट्स</span>
+    </div>
+
+    <h1>Welcome Back</h1>
+    <p class="tagline">प्रेमाची चव, आईच्या हातातून थेट घरात.</p>
+
+    <div id="errMsg" class="error-msg"></div>
+
+    <form id="signinForm">
+      <div class="field">
+        <label for="username">Email or customer name</label>
+        <input type="text" id="username" placeholder="e.g. priya@email.com" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+    </form>
+
+    <div class="footer-text">
+      <p>New to Matruchhaya? <a href="signup.html">Create account</a></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById("signinForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const identifier = document.getElementById("username").value.trim();
+      const password   = document.getElementById("password").value.trim();
+      const errMsg     = document.getElementById("errMsg");
+      const btn        = document.getElementById("loginBtn");
+
+      errMsg.textContent = "";
+
+      if (!identifier || !password) {
+        errMsg.textContent = "Please enter both fields.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Logging in…';
+
+      try {
+        const result = await apiLogin({ identifier, password });
+        if (result.success) {
+          saveSession(result.user);
+          window.location.href = "index.html";
+        } else {
+          errMsg.textContent = "❌ " + result.message;
+        }
+      } catch (err) {
+        errMsg.textContent = "❌ Could not connect. Check your internet and try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Log in";
+      }
+    });
+  </script>
+</body>
+</html>
